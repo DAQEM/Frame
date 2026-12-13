@@ -14,8 +14,8 @@ public class SimpleTestScreen extends AbstractContainerScreen<@NotNull SimpleTes
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xFF202020);
     }
 }

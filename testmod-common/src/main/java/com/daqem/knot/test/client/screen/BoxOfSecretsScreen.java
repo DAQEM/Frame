@@ -16,15 +16,14 @@ public class BoxOfSecretsScreen extends AbstractContainerScreen<@NotNull BoxOfSe
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractBackground(graphics, mouseX, mouseY, delta);
+    public void extractBackground(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xFF000000);
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
-        this.extractTooltip(graphics, mouseX, mouseY);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
         String coordText = "Opened at: " + menu.getPos().toShortString();
         graphics.text(this.font, coordText, leftPos + 8, topPos + 6, 0x404040, false);

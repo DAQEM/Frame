@@ -23,15 +23,27 @@ public abstract class ScreenMixin {
         ClientScreenEvent.AFTER_INIT.invoker().onAfterInit((Screen) (Object) this);
     }
 
-    @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("HEAD"), cancellable = true)
-    private void knot$onBeforeRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
-        if (ClientScreenEvent.BEFORE_RENDER.invoker().onBeforeRender((Screen) (Object) this, graphics, mouseX, mouseY, partialTicks).cancelsEvent()) {
+    @Inject(method = "extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("HEAD"), cancellable = true)
+    private void knot$onBeforeRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        if (ClientScreenEvent.BEFORE_RENDER.invoker().onBeforeRender(
+                (Screen) (Object) this,
+                graphics,
+                graphics.mouseX(),
+                graphics.mouseY(),
+                graphics.deltaTracker().getGameTimeDeltaPartialTick(false)
+        ).cancelsEvent()) {
             ci.cancel();
         }
     }
 
-    @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("RETURN"))
-    private void knot$onAfterRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
-        ClientScreenEvent.AFTER_RENDER.invoker().onAfterRender((Screen) (Object) this, graphics, mouseX, mouseY, partialTicks);
+    @Inject(method = "extractRenderStateWithTooltipAndSubtitles(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("RETURN"))
+    private void knot$onAfterRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        ClientScreenEvent.AFTER_RENDER.invoker().onAfterRender(
+                (Screen) (Object) this,
+                graphics,
+                graphics.mouseX(),
+                graphics.mouseY(),
+                graphics.deltaTracker().getGameTimeDeltaPartialTick(false)
+        );
     }
 }

@@ -11,7 +11,7 @@ import com.daqem.knot.events.common.item.ItemEvent;
 import com.daqem.knot.events.common.loot.LootEvent;
 import com.daqem.knot.events.server.*;
 import com.daqem.knot.events.server.ServerLifecycleEvent;
-import com.mojang.brigadier.ParseResults;
+import net.minecraft.commands.ParseBox;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -174,7 +174,7 @@ public class NeoForgeEventHooks {
 
     @SubscribeEvent
     public static void onCommandPerform(CommandEvent event) {
-        MutableObject<ParseResults<CommandSourceStack>> resultsRef = new MutableObject<>(event.getParseResults());
+        MutableObject<ParseBox.Result> resultsRef = new MutableObject<>(event.getParseResults());
         MutableObject<Throwable> exceptionRef = new MutableObject<>(event.getException());
 
         if (ServerCommandEvent.PERFORM.invoker().onPerform(resultsRef, exceptionRef).cancelsEvent()) {

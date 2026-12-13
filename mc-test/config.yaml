@@ -1,15 +1,15 @@
 mod_id: knot
-mc_version: "26.3"
+mc_version: "26.4"
 loaders: [fabric, neoforge]
 launcher:
   mode: gradle_dev
   fabric_project: ":testmod-fabric"
   neoforge_project: ":testmod-neoforge"
   fabric_loader_version: "0.20.1"
-  neoforge_version: "26.3.0.119"
+  neoforge_version: "26.4.0.25-beta"
   loader_extra_mods:
     fabric:
-      - "net.fabricmc.fabric-api:fabric-api:0.169.0+26.3"
+      - "net.fabricmc.fabric-api:fabric-api:0.169.4+26.4"
 server_properties:
   pvp: "true"
 error_policy:
