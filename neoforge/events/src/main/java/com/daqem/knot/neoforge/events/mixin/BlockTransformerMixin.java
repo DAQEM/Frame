@@ -31,6 +31,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
+import java.util.Optional;
 
 @Mixin(BlockTransformer.class)
 public abstract class BlockTransformerMixin {
@@ -129,7 +130,7 @@ public abstract class BlockTransformerMixin {
             @Local BlockTransformer.BlockTransformData transformData,
             @Local Player player
     ) {
-        if (player != null && transformData.sound().equals(SoundEvents.AXE_STRIP)) {
+        if (player != null && Optional.of(SoundEvents.AXE_STRIP).equals(transformData.sound())) {
             EventResult eventResult = PlayerEvent.STRIP_LOG.invoker().onStripLog(
                     player,
                     context.getHand(),
@@ -161,7 +162,7 @@ public abstract class BlockTransformerMixin {
             @Local BlockTransformer.BlockTransformData transformData,
             @Local Player player
     ) {
-        if (transformData.sound().equals(SoundEvents.HOE_TILL)) {
+        if (Optional.of(SoundEvents.HOE_TILL).equals(transformData.sound())) {
             BlockEvent.TILL_SOIL.invoker().onTillSoil(
                     level,
                     pos,

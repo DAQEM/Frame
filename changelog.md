@@ -4,6 +4,27 @@ All notable changes to Knot are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [23.2.11] - 2026-12-13
+
+### Changed
+- Ported Knot and `testmod` from Minecraft 26.3 to Minecraft 26.4 (Fabric API `0.169.4+26.4`, Fabric Loader `0.20.1`, Fabric Loom `1.20.2`, NeoForge `26.4.0.25-beta`, NeoForm `26.4-1`, ModDevGradle `2.0.150`, ModMenu `22.0.0-rc.1`, JEI `32.3.0.7`, Gradle `9.9.4`).
+- Updated CI workflows (`.github/workflows/publish.yml` → `26.4`, `.github/workflows/test.yml` → `26.4-dev`) and `mc-test` suite configuration for Minecraft 26.4.
+- Migrated Fabric and NeoForge client registries to Minecraft 26.4's `BuiltInClientRegistries` / `ClientRegistries`:
+  - `FabricBlockEntityRendererRegistry`, `FabricEntityRendererRegistry`, and `FabricScreenRegistry` now register directly into `BuiltInClientRegistries.BLOCK_ENTITY_RENDERER`, `ENTITY_RENDERER`, and `MENU_SCREEN`.
+  - `NeoForgeBlockEntityRendererRegistry`, `NeoForgeEntityRendererRegistry`, `NeoForgeScreenRegistry`, and `NeoForgeParticleProviderRegistry` migrated from removed `EntityRenderersEvent.RegisterRenderers`, `RegisterMenuScreensEvent`, and `RegisterParticleProvidersEvent` to `RegisterEvent` (`ClientRegistries.*`, using `ParticleResources.instantiateSpriteParticleRegistration` for sprite particle providers).
+- Migrated `NeoForgeMenuRegistry#open` from removed `ServerPlayer#openMenu(MenuProvider, Consumer)` to NeoForge's `IMenuProviderExtension#writeClientSideData`.
+- Migrated `ServerCommandEvent.Perform`, Fabric `CommandsMixin`, and `NeoForgeEventHooks#onCommandPerform` from `ParseResults<CommandSourceStack>` to Minecraft 26.4's `ParseBox.Result` (and static `Commands.performCommand`).
+- Updated Mixin targets and signatures for Minecraft 26.4:
+  - `DebugScreenOverlayMixin` migrated from removed `extractLines` to `extractRenderState(GuiGraphicsExtractor)` using `DebugGroupContents` (`leftPriority` / `rightPriority`).
+  - `AbstractContainerScreenMixin`, `HudMixin`, and `ScreenMixin` updated to single-parameter `(GuiGraphicsExtractor)` signatures, reading `mouseX()`, `mouseY()`, and `deltaTracker()` from `GuiGraphicsExtractor`.
+  - `GuiGraphicsExtractorMixin` (common, Fabric, and NeoForge) updated `tooltip` descriptor from `boolean` (`Z`) to `int linesBeforeExtraSpace` (`I`).
+  - `LivingEntityFabricMixin#knot$onBlock` updated `@ModifyExpressionValue` target on `LivingEntity#applyItemBlocking` from `float` to `Optional<Float>`.
+  - `ClientLevelMixin`, `ServerLevelMixin`, `IntegratedServerMixin`, `DedicatedServerMixin`, `GrindstoneMenuMixin`, and `PotionSlotMixin` updated super-constructor signatures for 26.4 `Level`, `MinecraftServer`, and `Slot` (`Slot.Section`).
+- Updated `testmod-common` (`BoxOfSecretsScreen`, `SimpleTestScreen`, `BoxOfSecretsMenu`, `TestCommands`, `TestEventTracker`) for 26.4 `AbstractContainerScreen`, `Slot.Section`, `ParseBox.Result`, and `SerializableArgument` (`StringArgument`, `BooleanArgument`, `IntegerArgument`).
+
+### Fixed
+- Fixed `BlockTransformerMixin` (Fabric and NeoForge) sound comparison for `BlockTransformData#sound()` changing from `Holder<SoundEvent>` to `Optional<Holder<SoundEvent>>`, preserving `PlayerEvent.STRIP_LOG` and `BlockEvent.TILL_SOIL`.
+
 ## [22.2.11] - 2026-12-13
 
 ### Fixed

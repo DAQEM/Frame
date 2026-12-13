@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(BrewingStandMenu.PotionSlot.class)
 public abstract class PotionSlotMixin extends Slot {
 
-    public PotionSlotMixin(Container container, int i, int j, int k) {
-        super(container, i, j, k);
+    public PotionSlotMixin(Container container, int i, int j, int k, Slot.Section section) {
+        super(container, i, j, k, section);
     }
 
     @Inject(at = @At(

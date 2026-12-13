@@ -2,18 +2,23 @@ package com.daqem.knot.neoforge.registry.client;
 
 import com.daqem.knot.api.Constants;
 import com.daqem.knot.registry.client.ParticleProviderRegistry;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.client.particle.ParticleResources;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public class NeoForgeParticleProviderRegistry implements ParticleProviderRegistry {
@@ -31,17 +36,21 @@ public class NeoForgeParticleProviderRegistry implements ParticleProviderRegistr
     }
 
     @SubscribeEvent
-    public static void onRegisterParticles(RegisterParticleProvidersEvent event) {
-        for (Registration<?> reg : REGISTRATIONS) {
-            registerParticle(event, reg);
-        }
+    public static void onRegisterParticles(RegisterEvent event) {
+        event.register(ClientRegistries.PARTICLE_PROVIDER, helper -> {
+            for (Registration<?> reg : REGISTRATIONS) {
+                registerParticle(helper, reg);
+            }
+            REGISTRATIONS.clear();
+        });
     }
 
-    private static <T extends ParticleOptions> void registerParticle(RegisterParticleProvidersEvent event, Registration<T> reg) {
+    private static <T extends ParticleOptions> void registerParticle(RegisterEvent.RegisterHelper<ParticleProvider<?>> helper, Registration<T> reg) {
+        Identifier key = Objects.requireNonNull(BuiltInRegistries.PARTICLE_TYPE.getKey(reg.type()), () -> "Unregistered particle type: " + reg.type());
         if (reg.provider() != null) {
-            event.registerSpecial(reg.type(), reg.provider());
+            helper.register(key, reg.provider());
         } else if (reg.spriteProvider() != null) {
-            event.registerSpriteSet(reg.type(), spriteSet -> reg.spriteProvider().create(spriteSet));
+            helper.register(key, ParticleResources.instantiateSpriteParticleRegistration(reg.type(), spriteSet -> reg.spriteProvider().create(spriteSet)));
         }
     }
 

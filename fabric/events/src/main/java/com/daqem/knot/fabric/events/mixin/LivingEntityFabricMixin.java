@@ -22,6 +22,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Optional;
+
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityFabricMixin {
 
@@ -67,12 +69,12 @@ public abstract class LivingEntityFabricMixin {
             method = "hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)F"
+                    target = "Lnet/minecraft/world/entity/LivingEntity;applyItemBlocking(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Ljava/util/Optional;"
             )
     )
-    private float knot$onBlock(float blockedAmount, @Local(argsOnly = true) DamageSource source, @Local(argsOnly = true) float damage) {
-        if ((LivingEntity) (Object) this instanceof Player player && blockedAmount > 0.0F) {
-            PlayerEvent.BLOCK_WITH_SHIELD.invoker().onBlockWithShield(player, source, damage);
+    private Optional<Float> knot$onBlock(Optional<Float> blockedAmount, @Local(argsOnly = true) DamageSource source, @Local(argsOnly = true) float damage) {
+        if ((LivingEntity) (Object) this instanceof Player player && blockedAmount.isPresent() && blockedAmount.get() > 0.0F) {
+            PlayerEvent.BLOCK_WITH_SHIELD.invoker().onBlockWithShield(player, source, blockedAmount.get());
         }
         return blockedAmount;
     }
