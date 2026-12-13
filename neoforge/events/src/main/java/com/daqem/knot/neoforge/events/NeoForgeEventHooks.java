@@ -5,6 +5,7 @@ import com.daqem.knot.api.Logger;
 import com.daqem.knot.events.EventResult;
 import com.daqem.knot.events.common.block.BlockEvent;
 import com.daqem.knot.events.common.entity.EntityEvent;
+import com.daqem.knot.events.common.entity.player.AdvancementEvent;
 import com.daqem.knot.events.common.entity.player.PlayerEvent;
 import com.daqem.knot.events.common.item.ItemEvent;
 import com.daqem.knot.events.common.loot.LootEvent;
@@ -239,6 +240,11 @@ public class NeoForgeEventHooks {
         if (event.getEntity() instanceof ServerPlayer serverPlayer) {
             ItemEvent.ITEM_BREAK.invoker().onItemBreak(serverPlayer, event.getOriginal());
         }
+    }
+
+    @SubscribeEvent
+    public static void onAdvancementEarn(net.neoforged.neoforge.event.entity.player.AdvancementEvent.AdvancementEarnEvent event) {
+        AdvancementEvent.ADVANCEMENT.invoker().onAdvancement(event.getEntity(), event.getAdvancement());
     }
 
     @SubscribeEvent

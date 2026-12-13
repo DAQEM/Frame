@@ -4,6 +4,12 @@ All notable changes to Knot are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [22.2.11] - 2026-12-13
+
+### Fixed
+- Fixed NeoForge data reload listener parity bug in `NeoForgeReloadRegistry` where `DATA_LISTENERS.clear()` was called on the first `AddServerReloadListenersEvent`, causing subsequent `/reload` commands (and subsequent integrated server starts) to register zero Knot data reload listeners. Also removed `ASSET_LISTENERS.clear()` in `NeoForgeReloadRegistry.ClientEvents` for consistency.
+- Fixed missing NeoForge hook for `AdvancementEvent.ADVANCEMENT` in `NeoForgeEventHooks` (`AdvancementEarnEvent`) to match Fabric's `PlayerAdvancementsMixin`.
+
 ## [22.2.10] - 2026-12-10
 
 ### Changed
