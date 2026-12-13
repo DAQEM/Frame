@@ -1,7 +1,9 @@
 package com.daqem.knot.test;
 
 import com.daqem.knot.Knot;
+import com.daqem.knot.test.command.TestCommands;
 import com.daqem.knot.test.event.ServerTickEvent;
+import com.daqem.knot.test.event.TestEventTracker;
 import com.daqem.knot.test.network.TestNetworking;
 import com.daqem.knot.test.registry.*;
 
@@ -14,6 +16,8 @@ public class Test {
     public static void init() {
         TestNetworking.init();
         ServerTickEvent.registerEvent();
+        TestEventTracker.register();
+        TestCommands.register();
         TestRegistries.init();
     }
 }

@@ -74,5 +74,6 @@ public interface TestItems {
 
     static void register() {
         ITEMS.register();
+        Knot.FUEL_REGISTRY.register(400, () -> TEST_ITEM.get());
     }
 }
